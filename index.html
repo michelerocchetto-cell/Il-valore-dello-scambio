@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Il Valore dello Scambio – Portale</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(135deg, #E8F4FD 0%, #FFF9E6 50%, #E8F8F0 100%);
+    min-height: 100vh;
+    padding: 32px 20px 60px;
+    color: #1A2230;
+  }
+
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  /* HEADER */
+  .hero {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .hero h1 {
+    font-size: clamp(28px, 6vw, 48px);
+    font-weight: 900;
+    background: linear-gradient(135deg, #3A8CC7, #4CAF7D);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 12px;
+  }
+
+  .hero p {
+    font-size: 18px;
+    color: #5A6880;
+    max-width: 600px;
+    margin: 0 auto;
+    font-weight: 600;
+  }
+
+  .badge {
+    display: inline-block;
+    background: #D4ECFB;
+    color: #1B5F8E;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 30px;
+    margin-top: 16px;
+  }
+
+  /* GRIGLIA */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 28px;
+    margin: 40px 0;
+  }
+
+  .tool-card {
+    background: white;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #e2edf5;
+  }
+
+  .tool-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+  }
+
+  .card-header {
+    padding: 28px 24px 20px;
+    border-bottom: 2px solid #F0F4F8;
+  }
+
+  .card-emoji {
+    font-size: 48px;
+    margin-bottom: 16px;
+  }
+
+  .card-title {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+    color: #1A2230;
+  }
+
+  .card-desc {
+    font-size: 14px;
+    color: #6B7B8F;
+    line-height: 1.5;
+    font-weight: 600;
+  }
+
+  .card-footer {
+    padding: 20px 24px 28px;
+    margin-top: auto;
+  }
+
+  .btn-open {
+    background: #F0F4F8;
+    border-radius: 50px;
+    padding: 12px 0;
+    text-align: center;
+    font-weight: 800;
+    font-size: 15px;
+    color: #2C7DA0;
+    transition: all 0.2s;
+    border: 1px solid #E2EDF5;
+  }
+
+  .tool-card:hover .btn-open {
+    background: #E6F0FA;
+    border-color: #2C7DA0;
+    color: #1B5F8E;
+  }
+
+  /* COLORI PERSONALIZZATI */
+  .card-mappa .card-title { color: #2A7A52; }
+  .card-book .card-title { color: #C4540A; }
+
+  /* INFO BOX */
+  .info-box {
+    background: white;
+    border-radius: 24px;
+    padding: 28px 32px;
+    margin-top: 32px;
+    border: 1px solid #e2edf5;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+  }
+
+  .info-box h3 {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: #2C7DA0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .info-box p, .info-box li {
+    color: #5A6880;
+    line-height: 1.6;
+    font-weight: 500;
+  }
+
+  .info-box ul {
+    margin-left: 24px;
+    margin-top: 8px;
+  }
+
+  hr {
+    margin: 20px 0;
+    border: none;
+    border-top: 2px dotted #D4E2F0;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 48px;
+    font-size: 13px;
+    color: #6B7B8F;
+    border-top: 1px solid #D4E2F0;
+    padding-top: 28px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 600px) {
+    .tools-grid { grid-template-columns: 1fr; }
+    .info-box { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <h1>💰 Il Valore dello Scambio</h1>
+    <p>Imparare ad usare il denaro è un esercizio di libertà e autonomia</p>
+    <div class="badge">Progetto didattico inclusivo · TFA Tirocinio Diretto</div>
+  </div>
+
+  <div class="tools-grid">
+    <!-- MAPPA CONCETTUALE -->
+    <a href="mappa_valore_scambio.html" class="tool-card card-mappa">
+      <div class="card-header">
+        <div class="card-emoji">🗺️</div>
+        <div class="card-title">Mappa concettuale</div>
+        <div class="card-desc">Scopri le 4 fasi del progetto, gli obiettivi, le strategie inclusive e gli strumenti usati in classe.</div>
+      </div>
+      <div class="card-footer">
+        <div class="btn-open">🔍 Esplora la mappa →</div>
+      </div>
+    </a>
+
+    <!-- BOOK CREATOR (BAR) -->
+    <a href="book_creator_bar.html" class="tool-card card-book">
+      <div class="card-header">
+        <div class="card-emoji">📖☕</div>
+        <div class="card-title">Il mio libro al bar</div>
+        <div class="card-desc">Crea il tuo libro personalizzato sull'esperienza al bar della scuola. Scegli, scrivi, carica foto e stampa il tuo racconto.</div>
+      
+
+  <footer>
+    Progetto "Il Valore dello Scambio" · TFA Sostegno · Rocchetto Michele<br>
+    Materiali liberamente utilizzabili per scopi educativi.
+  </footer>
+</div>
+</body>
+</html>

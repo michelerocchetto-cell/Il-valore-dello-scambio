@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Il Valore dello Scambio – Mappa Concettuale</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --purple: #7C5CBF;
+    --purple-light: #EDE8F9;
+    --purple-dark: #4A3580;
+    --amber: #E69A1A;
+    --amber-light: #FEF3D0;
+    --amber-dark: #9B6400;
+    --coral: #D95B3A;
+    --coral-light: #FDEAE4;
+    --coral-dark: #8C2E14;
+    --green: #2E9B5F;
+    --green-light: #DFF5EB;
+    --green-dark: #145C35;
+    --teal: #1B8A8A;
+    --teal-light: #D8F3F3;
+    --teal-dark: #0A5454;
+    --gray: #5E6B7A;
+    --gray-light: #F0F2F5;
+    --text: #1A2230;
+    --text-soft: #4A5568;
+    --bg: #F7F8FC;
+    --white: #FFFFFF;
+    --shadow: 0 4px 20px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.14);
+    --radius: 18px;
+    --radius-sm: 10px;
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 24px 16px 48px;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    margin-bottom: 36px;
+  }
+  .header-badge {
+    display: inline-block;
+    background: var(--teal-light);
+    color: var(--teal-dark);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 30px;
+    margin-bottom: 14px;
+  }
+  .header h1 {
+    font-size: clamp(24px, 5vw, 40px);
+    font-weight: 900;
+    color: var(--teal-dark);
+    line-height: 1.15;
+    margin-bottom: 10px;
+  }
+  .header p {
+    font-size: 16px;
+    color: var(--text-soft);
+    max-width: 540px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* CENTRAL NODE */
+  .center-node {
+    background: var(--white);
+    border: 3px solid var(--teal);
+    border-radius: var(--radius);
+    padding: 22px 32px;
+    text-align: center;
+    max-width: 460px;
+    margin: 0 auto 40px;
+    box-shadow: var(--shadow);
+    position: relative;
+  }
+  .center-node .emoji { font-size: 36px; display: block; margin-bottom: 8px; }
+  .center-node h2 {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--teal-dark);
+    margin-bottom: 6px;
+  }
+  .center-node p {
+    font-size: 14px;
+    color: var(--text-soft);
+    font-weight: 600;
+  }
+  .center-node .tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .tag {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: var(--teal-light);
+    color: var(--teal-dark);
+  }
+
+  /* CONNECTOR ARROWS (decorative) */
+  .arrow-row {
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    margin-bottom: 8px;
+  }
+  .arrow-down {
+    width: 3px;
+    height: 28px;
+    background: var(--gray-light);
+    border-radius: 2px;
+    position: relative;
+    margin: 0 auto;
+  }
+  .arrow-down::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 8px solid var(--gray-light);
+  }
+
+  /* PHASES GRID */
+  .phases-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto 40px;
+  }
+
+  /* PHASE CARD */
+  .phase-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    border: 2px solid transparent;
+  }
+  .phase-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+  .phase-card.active { border-color: currentColor; }
+
+  .phase-header {
+    padding: 20px 22px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .phase-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+  .phase-meta { flex: 1; }
+  .phase-number {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    opacity: 0.7;
+  }
+  .phase-title {
+    font-size: 18px;
+    font-weight: 900;
+    line-height: 1.2;
+  }
+  .phase-duration {
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 4px;
+    opacity: 0.6;
+  }
+
+  .phase-divider {
+    height: 1px;
+    margin: 0 22px;
+    opacity: 0.15;
+    background: currentColor;
+  }
+
+  .phase-body {
+    padding: 16px 22px 20px;
+  }
+  .phase-desc {
+    font-size: 14px;
+    color: var(--text-soft);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+
+  .tools-label {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+    opacity: 0.6;
+  }
+  .tools-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 14px;
+  }
+  .tool-chip {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .tool-chip .ti { font-size: 13px; }
+
+  .objectives-label {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+    opacity: 0.6;
+  }
+  .obj-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .obj-list li {
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.4;
+  }
+  .obj-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+
+  /* DETAIL PANEL (shown when card clicked) */
+  .detail-panel {
+    display: none;
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    padding: 28px 30px;
+    max-width: 1100px;
+    margin: 0 auto 32px;
+    border-top: 5px solid currentColor;
+    animation: slideIn 0.25s ease;
+  }
+  .detail-panel.visible { display: block; }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .detail-panel h3 {
+    font-size: 20px;
+    font-weight: 900;
+    margin-bottom: 14px;
+  }
+  .detail-text {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--text-soft);
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+  .detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+  }
+  .detail-box {
+    border-radius: var(--radius-sm);
+    padding: 16px;
+  }
+  .detail-box h4 {
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+    opacity: 0.7;
+  }
+  .detail-box ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .detail-box ul li {
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .detail-box ul li::before {
+    content: '→';
+    opacity: 0.5;
+    flex-shrink: 0;
+  }
+
+  /* GOAL ROW */
+  .goal-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    max-width: 1100px;
+    margin: 0 auto 40px;
+  }
+  .goal-card {
+    background: var(--white);
+    border-radius: var(--radius-sm);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .goal-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+  .goal-card h4 {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+  .goal-card p {
+    font-size: 12px;
+    color: var(--text-soft);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  /* SECTION TITLE */
+  .section-title {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 18px;
+  }
+
+  /* STRATEGIES */
+  .strategies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    max-width: 1100px;
+    margin: 0 auto 48px;
+  }
+  .strategy-card {
+    background: var(--white);
+    border-radius: var(--radius-sm);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+  }
+  .strategy-card h4 {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--teal-dark);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .strategy-card p {
+    font-size: 13px;
+    color: var(--text-soft);
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--gray);
+    font-weight: 600;
+    padding-top: 24px;
+    border-top: 1px solid var(--gray-light);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* PHASE COLOR THEMES */
+  .phase-purple { color: var(--purple); }
+  .phase-amber  { color: var(--amber); }
+  .phase-coral  { color: var(--coral); }
+  .phase-green  { color: var(--green); }
+
+  .bg-purple-light { background: var(--purple-light); }
+  .bg-amber-light  { background: var(--amber-light); }
+  .bg-coral-light  { background: var(--coral-light); }
+  .bg-green-light  { background: var(--green-light); }
+
+  .text-purple-dark { color: var(--purple-dark); }
+  .text-amber-dark  { color: var(--amber-dark); }
+  .text-coral-dark  { color: var(--coral-dark); }
+  .text-green-dark  { color: var(--green-dark); }
+
+  .chip-purple { background: var(--purple-light); color: var(--purple-dark); }
+  .chip-amber  { background: var(--amber-light); color: var(--amber-dark); }
+  .chip-coral  { background: var(--coral-light); color: var(--coral-dark); }
+  .chip-green  { background: var(--green-light); color: var(--green-dark); }
+
+  .dot-purple { background: var(--purple); }
+  .dot-amber  { background: var(--amber); }
+  .dot-coral  { background: var(--coral); }
+  .dot-green  { background: var(--green); }
+
+  .border-purple { border-color: var(--purple); }
+  .border-amber  { border-color: var(--amber); }
+  .border-coral  { border-color: var(--coral); }
+  .border-green  { border-color: var(--green); }
+
+  .close-btn {
+    float: right;
+    background: var(--gray-light);
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: inherit;
+    color: var(--gray);
+    transition: background 0.15s;
+  }
+  .close-btn:hover { background: #e0e3ea; }
+
+  @media (max-width: 500px) {
+    .phases-grid { grid-template-columns: 1fr; }
+    .goal-row    { grid-template-columns: 1fr 1fr; }
+    .strategies-grid { grid-template-columns: 1fr; }
+  }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+</head>
+<body>
+
+<div class="header">
+  <div class="header-badge">TFA – Tirocinio diretto</div>
+  <h1>Il Valore dello Scambio</h1>
+  <p>Mappa concettuale del progetto didattico inclusivo. Tocca ogni fase per scoprire cosa si fa!</p>
+</div>
+
+<!-- NODO CENTRALE -->
+<div class="center-node">
+  <span class="emoji">💰</span>
+  <h2>Il Valore dello Scambio</h2>
+  <p>Imparare ad usare il denaro è un esercizio di libertà e autonomia</p>
+  <div class="tags">
+    <span class="tag">8 ore totali</span>
+    <span class="tag">4 fasi</span>
+    <span class="tag">Didattica inclusiva</span>
+    <span class="tag">Peer tutoring</span>
+  </div>
+</div>
+
+<!-- FASI -->
+<p class="section-title">Le 4 fasi del progetto</p>
+
+<div class="phases-grid">
+
+  <!-- FASE 1 -->
+  <div class="phase-card phase-purple" onclick="toggleDetail('d1', this)">
+    <div class="phase-header">
+      <div class="phase-icon bg-purple-light">📦</div>
+      <div class="phase-meta text-purple-dark">
+        <div class="phase-number">Fase 1</div>
+        <div class="phase-title">Capire lo scambio</div>
+        <div class="phase-duration">⏱ 2 ore</div>
+      </div>
+    </div>
+    <div class="phase-divider"></div>
+    <div class="phase-body">
+      <p class="phase-desc text-purple-dark">Riflessione comune su cosa è un bisogno e cosa è un desiderio. Ogni oggetto ha un valore!</p>
+
+      <div class="tools-label text-purple-dark">Strumenti usati</div>
+      <div class="tools-list">
+        <span class="tool-chip chip-purple"><i class="ti ti-device-tv"></i> LIM + Video</span>
+        <span class="tool-chip chip-purple"><i class="ti ti-photo"></i> Immagini</span>
+        <span class="tool-chip chip-purple"><i class="ti ti-cards"></i> Carte tattili</span>
+        <span class="tool-chip chip-purple"><i class="ti ti-coin"></i> Monete fac-simile</span>
+      </div>
+
+      <div class="objectives-label text-purple-dark">Obiettivi</div>
+      <ul class="obj-list">
+        <li><span class="obj-dot dot-purple"></span><span class="text-purple-dark">Riconoscere bisogni e desideri</span></li>
+        <li><span class="obj-dot dot-purple"></span><span class="text-purple-dark">Capire cos'è uno scambio</span></li>
+        <li><span class="obj-dot dot-purple"></span><span class="text-purple-dark">Classificare oggetti della vita quotidiana</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FASE 2 -->
+  <div class="phase-card phase-amber" onclick="toggleDetail('d2', this)">
+    <div class="phase-header">
+      <div class="phase-icon bg-amber-light">🪙</div>
+      <div class="phase-meta text-amber-dark">
+        <div class="phase-number">Fase 2</div>
+        <div class="phase-title">Esplorare il denaro</div>
+        <div class="phase-duration">⏱ 2 ore</div>
+      </div>
+    </div>
+    <div class="phase-divider"></div>
+    <div class="phase-body">
+      <p class="phase-desc text-amber-dark">Manipolazione diretta di monete e banconote. Associazione valore ↔ numero tramite gioco su Wordwall.</p>
+
+      <div class="tools-label text-amber-dark">Strumenti usati</div>
+      <div class="tools-list">
+        <span class="tool-chip chip-amber"><i class="ti ti-device-gamepad"></i> Wordwall</span>
+        <span class="tool-chip chip-amber"><i class="ti ti-coin"></i> Monete reali</span>
+        <span class="tool-chip chip-amber"><i class="ti ti-shopping-cart"></i> Negozio virtuale</span>
+        <span class="tool-chip chip-amber"><i class="ti ti-list-check"></i> Task analysis</span>
+      </div>
+
+      <div class="objectives-label text-amber-dark">Obiettivi</div>
+      <ul class="obj-list">
+        <li><span class="obj-dot dot-amber"></span><span class="text-amber-dark">Riconoscere il valore delle monete</span></li>
+        <li><span class="obj-dot dot-amber"></span><span class="text-amber-dark">Associare numero al valore nominale</span></li>
+        <li><span class="obj-dot dot-amber"></span><span class="text-amber-dark">Simulare una spesa al computer</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FASE 3 -->
+  <div class="phase-card phase-coral" onclick="toggleDetail('d3', this)">
+    <div class="phase-header">
+      <div class="phase-icon bg-coral-light">🧮</div>
+      <div class="phase-meta text-coral-dark">
+        <div class="phase-number">Fase 3</div>
+        <div class="phase-title">Calcolo funzionale</div>
+        <div class="phase-duration">⏱ 2 ore</div>
+      </div>
+    </div>
+    <div class="phase-divider"></div>
+    <div class="phase-body">
+      <p class="phase-desc text-coral-dark">Capire il prezzo, comporre cifre con monete, calcolare il resto. Senza ansia, con facilitatori visivi!</p>
+
+      <div class="tools-label text-coral-dark">Strumenti usati</div>
+      <div class="tools-list">
+        <span class="tool-chip chip-coral"><i class="ti ti-ruler"></i> Linea dei numeri</span>
+        <span class="tool-chip chip-coral"><i class="ti ti-file-text"></i> Schede strutturate</span>
+        <span class="tool-chip chip-coral"><i class="ti ti-coin"></i> Composizione monete</span>
+        <span class="tool-chip chip-coral"><i class="ti ti-receipt"></i> Listini prezzi</span>
+      </div>
+
+      <div class="objectives-label text-coral-dark">Obiettivi</div>
+      <ul class="obj-list">
+        <li><span class="obj-dot dot-coral"></span><span class="text-coral-dark">Comprendere "costa di più / di meno"</span></li>
+        <li><span class="obj-dot dot-coral"></span><span class="text-coral-dark">Comporre 1,50€ con le monete</span></li>
+        <li><span class="obj-dot dot-coral"></span><span class="text-coral-dark">Calcolare il resto con sottrazione</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FASE 4 -->
+  <div class="phase-card phase-green" onclick="toggleDetail('d4', this)">
+    <div class="phase-header">
+      <div class="phase-icon bg-green-light">🛒</div>
+      <div class="phase-meta text-green-dark">
+        <div class="phase-number">Fase 4</div>
+        <div class="phase-title">Simulazione reale</div>
+        <div class="phase-duration">⏱ 2 ore</div>
+      </div>
+    </div>
+    <div class="phase-divider"></div>
+    <div class="phase-body">
+      <p class="phase-desc text-green-dark">Gioco di ruolo in classe e acquisto VERO al bar della scuola. Il momento più emozionante!</p>
+
+      <div class="tools-label text-green-dark">Strumenti usati</div>
+      <div class="tools-list">
+        <span class="tool-chip chip-green"><i class="ti ti-theater"></i> Gioco di ruolo</span>
+        <span class="tool-chip chip-green"><i class="ti ti-building-store"></i> Mercatino di classe</span>
+        <span class="tool-chip chip-green"><i class="ti ti-coffee"></i> Bar della scuola</span>
+        <span class="tool-chip chip-green"><i class="ti ti-users"></i> Peer tutoring</span>
+      </div>
+
+      <div class="objectives-label text-green-dark">Obiettivi</div>
+      <ul class="obj-list">
+        <li><span class="obj-dot dot-green"></span><span class="text-green-dark">Fare un acquisto reale in autonomia</span></li>
+        <li><span class="obj-dot dot-green"></span><span class="text-green-dark">Usare le regole sociali (saluto, grazie)</span></li>
+        <li><span class="obj-dot dot-green"></span><span class="text-green-dark">Provare il ruolo di venditore e acquirente</span></li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<!-- DETAIL PANELS -->
+<div id="d1" class="detail-panel phase-purple border-purple" style="color: var(--purple);">
+  <button class="close-btn" onclick="closeDetail('d1')">×</button>
+  <h3 class="text-purple-dark">📦 Fase 1 – Capire il concetto di scambio</h3>
+  <p class="detail-text">In questa fase si parte da una riflessione comune su cosa sia necessario e cosa sia invece un semplice desiderio. Con l'aiuto di immagini proiettate sulla LIM e video guida, gli studenti discutono insieme. Per lo studente con disabilità vengono usate carte tattili, riproduzioni di banconote e monete, e foto di oggetti reali che usa ogni giorno, rendendo il concetto di "bisogno" immediato e visibile.</p>
+  <div class="detail-grid">
+    <div class="detail-box bg-purple-light">
+      <h4 class="text-purple-dark">Adattamenti inclusivi</h4>
+      <ul class="text-purple-dark">
+        <li>Carte tattili con immagini reali</li>
+        <li>Classificazione per categorie visive</li>
+        <li>Momenti di pausa tra un compito e l'altro</li>
+        <li>Attività brevi e variate</li>
+      </ul>
+    </div>
+    <div class="detail-box bg-purple-light">
+      <h4 class="text-purple-dark">Competenze sviluppate</h4>
+      <ul class="text-purple-dark">
+        <li>Riconoscimento visivo degli oggetti</li>
+        <li>Classificazione bisogni / desideri</li>
+        <li>Partecipazione alla discussione di classe</li>
+        <li>Memoria visiva e associativa</li>
+      </ul>
+    </div>
+    <div class="detail-box bg-purple-light">
+      <h4 class="text-purple-dark">Metodologie usate</h4>
+      <ul class="text-purple-dark">
+        <li>Didattica per immagini</li>
+        <li>Apprendimento cooperativo</li>
+        <li>Discussione guidata (LIM)</li>
+        <li>Gratificazione immediata</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div id="d2" class="detail-panel phase-amber border-amber" style="color: var(--amber);">
+  <button class="close-btn" onclick="closeDetail('d2')">×</button>
+  <h3 class="text-amber-dark">🪙 Fase 2 – Esplorazione del denaro</h3>
+  <p class="detail-text">Si passa alla conoscenza fisica delle monete e delle banconote: colori, dimensioni, numeri. Lo studente lavora attraverso un esercizio di associazione (matching) su Wordwall, collegando la moneta reale al suo valore numerico. Poi si simula una spesa virtuale al computer. La Task Analysis suddivide il compito in piccoli passaggi, permettendo di completare l'attività senza ansia e ricevendo una gratificazione immediata dal software.</p>
+  <div class="detail-grid">
+    <div class="detail-box bg-amber-light">
+      <h4 class="text-amber-dark">Adattamenti inclusivi</h4>
+      <ul class="text-amber-dark">
+        <li>Task Analysis: passi piccoli e chiari</li>
+        <li>Feedback immediato dal software</li>
+        <li>Gioco interattivo (Wordwall)</li>
+        <li>Manipolazione diretta delle monete</li>
+      </ul>
+    </div>
+    <div class="detail-box bg-amber-light">
+      <h4 class="text-amber-dark">Competenze sviluppate</h4>
+      <ul class="text-amber-dark">
+        <li>Riconoscimento monete e banconote</li>
+        <li>Associazione simbolo ↔ valore</li>
+        <li>Uso autonomo del computer</li>
+        <li>Gestione di un piccolo budget</li>
+      </ul>
+    </div>
+    <div class="detail-box bg-amber-light">
+      <h4 class="text-amber-dark">Strumenti digitali</h4>
+      <ul class="text-amber-dark">
+        <li>Wordwall – gioco di matching</li>
+        <li>Simulazione spesa online</li>
+        <li>LIM per visualizzazione collettiva</li>
+        <li>Fac-simile stampati di monete</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div id="d3" class="detail-panel phase-coral border-coral" style="color: var(--coral);">
+  <button class="close-btn" onclick="closeDetail('d3')">×</button>
+  <h3 class="text-coral-dark">🧮 Fase 3 – Calcolo funzionale e logica del resto</h3>
+  <p class="detail-text">Ci si concentra sull'aspetto logico-matematico in modo concreto, senza astrazioni. Lo studente usa una linea del numero colorata per capire visivamente se le monete in suo possesso bastano per un acquisto. Esercizi di calcolo semplificato: comporre 1,50€ usando una moneta da 1€ e una da 50 centesimi. Tutta la classe lavora in modalità laboratoriale compilando listini prezzi e simulando rapidi calcoli di sottrazione.</p>
+  <div class="detail-grid">
+    <div class="detail-box bg-coral-light">
+      <h4 class="text-coral-dark">Adattamenti inclusivi</h4>
+      <ul class="text-coral-dark">
+        <li>Linea del numero colorata e visiva</li>
+        <li>Facilitatori visivi e schede strutturate</li>
+        <li>Calcolo con monete fisiche (non scritto)</li>
+        <li>Riduzione dell'ansia matematica</li>
+      </ul>
+    </div>
+    <div class="detail-box bg-coral-light">
+      <h4 class="text-coral-dark">Competenze sviluppate</h4>
+      <ul class="text-coral-dark">
+        <li>Confronto prezzi (più/meno)</li>
+        <li>Composizione di cifre con monete</li>
+        <li>Calcolo del resto per sottrazione</li>
+        <li>Ruolo di venditore e acquirente</li>
+      </ul>
+    </div>
+    <div class="detail-box bg-coral-light">
+      <h4 class="text-coral-dark">Attività laboratoriale</h4>
+      <ul class="text-coral-dark">
+        <li>Compilazione listini prezzi</li>
+        <li>Simulazione calcolo del resto</li>
+        <li>Scenari di acquisto concreti</li>
+        <li>Acquisizione sicurezza per l'autonomia</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div id="d4" class="detail-panel phase-green border-green" style="color: var(--green);">
+  <button class="close-btn" onclick="closeDetail('d4')">×</button>
+  <h3 class="text-green-dark">🛒 Fase 4 – Simulazione reale</h3>
+  <p class="detail-text">La classe viene divisa in piccoli gruppi che creano reparti di vendita. Nel gioco di ruolo gli alunni diventano a turno "venditori" e "acquirenti", praticando non solo i calcoli ma anche le regole sociali: salutare, chiedere con gentilezza, ringraziare. L'ultima ora si svolge al bar della scuola: lo studente effettua un acquisto VERO, gestendo le sue monete in modo autonomo. Il denaro non è più un numero sul libro, ma lo strumento che gli permette di interagire, scegliere e riuscire.</p>
+  <div class="detail-grid">
+    <div class="detail-box bg-green-light">
+      <h4 class="text-green-dark">Adattamenti inclusivi</h4>
+      <ul class="text-green-dark">
+        <li>Peer tutoring: compagni come guida</li>
+        <li>Osservazione discreta del tirocinante</li>
+        <li>Ruoli chiari e situazioni simulate</li>
+        <li>Successo garantito e visibile</li>
+      </ul>
+    </div>
+    <div class="detail-box bg-green-light">
+      <h4 class="text-green-dark">Competenze sviluppate</h4>
+      <ul class="text-green-dark">
+        <li>Autonomia esterna reale</li>
+        <li>Comunicazione con adulti sconosciuti</li>
+        <li>Gestione della transazione completa</li>
+        <li>Autoefficacia e autostima</li>
+      </ul>
+    </div>
+    <div class="detail-box bg-green-light">
+      <h4 class="text-green-dark">Regole sociali praticate</h4>
+      <ul class="text-green-dark">
+        <li>Salutare entrando nel negozio</li>
+        <li>Chiedere il prodotto con gentilezza</li>
+        <li>Pagare e aspettare il resto</li>
+        <li>Ringraziare e salutare uscendo</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- OBIETTIVI FINALI -->
+<p class="section-title" style="margin-top: 8px;">Obiettivi finali del progetto</p>
+<div class="goal-row">
+  <div class="goal-card">
+    <span class="goal-icon">🌟</span>
+    <div>
+      <h4>Autonomia</h4>
+      <p>Fare acquisti in modo indipendente nella vita reale</p>
+    </div>
+  </div>
+  <div class="goal-card">
+    <span class="goal-icon">🤝</span>
+    <div>
+      <h4>Inclusione</h4>
+      <p>Partecipare attivamente come membro del gruppo classe</p>
+    </div>
+  </div>
+  <div class="goal-card">
+    <span class="goal-icon">💪</span>
+    <div>
+      <h4>Autostima</h4>
+      <p>Sentirsi capace e riconosciuto dai compagni</p>
+    </div>
+  </div>
+  <div class="goal-card">
+    <span class="goal-icon">🗣️</span>
+    <div>
+      <h4>Relazione sociale</h4>
+      <p>Interagire con adulti e coetanei usando regole sociali</p>
+    </div>
+  </div>
+  <div class="goal-card">
+    <span class="goal-icon">🔢</span>
+    <div>
+      <h4>Competenza matematica</h4>
+      <p>Riconoscere monete, comporre cifre, calcolare il resto</p>
+    </div>
+  </div>
+</div>
+
+<!-- STRATEGIE INCLUSIVE -->
+<p class="section-title">Strategie inclusive utilizzate</p>
+<div class="strategies-grid">
+  <div class="strategy-card">
+    <h4><i class="ti ti-photo" style="font-size:16px"></i> Didattica per immagini</h4>
+    <p>Foto reali, carte visive e stimoli visivi che rendono i concetti astratti concreti e memorabili.</p>
+  </div>
+  <div class="strategy-card">
+    <h4><i class="ti ti-star" style="font-size:16px"></i> Gratificazione immediata</h4>
+    <p>Rinforzo positivo dopo ogni azione corretta per aumentare autostima e motivazione.</p>
+  </div>
+  <div class="strategy-card">
+    <h4><i class="ti ti-list-check" style="font-size:16px"></i> Task analysis</h4>
+    <p>Suddivisione del compito in passi piccoli e chiari per evitare sovraccarico cognitivo e ansia.</p>
+  </div>
+  <div class="strategy-card">
+    <h4><i class="ti ti-users" style="font-size:16px"></i> Peer tutoring</h4>
+    <p>I compagni supportano e incentivano l'apprendimento in modo naturale e spontaneo.</p>
+  </div>
+  <div class="strategy-card">
+    <h4><i class="ti ti-book" style="font-size:16px"></i> Storie sociali</h4>
+    <p>Racconti per comprendere e interiorizzare le regole di comportamento e vita sociale.</p>
+  </div>
+  <div class="strategy-card">
+    <h4><i class="ti ti-device-gamepad" style="font-size:16px"></i> Strumenti digitali</h4>
+    <p>Wordwall e software interattivi che trasformano l'esercizio in un gioco coinvolgente.</p>
+  </div>
+  <div class="strategy-card">
+    <h4><i class="ti ti-hand-click" style="font-size:16px"></i> Manipolazione diretta</h4>
+    <p>Toccare e usare materiali concreti (monete, banconote) per un apprendimento dinamico.</p>
+  </div>
+  <div class="strategy-card">
+    <h4><i class="ti ti-refresh" style="font-size:16px"></i> Alternanza attività</h4>
+    <p>Variare continuamente le attività per mantenere alta la concentrazione ed evitare la frustrazione.</p>
+  </div>
+</div>
+
+<div class="footer">
+  Progetto didattico "Il Valore dello Scambio" · Basato sulla Pedagogia del consumo (Anna Contardi) · TFA Tirocinio Diretto
+</div>
+
+<script>
+  function toggleDetail(id, card) {
+    const panel = document.getElementById(id);
+    const isVisible = panel.classList.contains('visible');
+    document.querySelectorAll('.detail-panel').forEach(p => p.classList.remove('visible'));
+    document.querySelectorAll('.phase-card').forEach(c => c.classList.remove('active'));
+    if (!isVisible) {
+      panel.classList.add('visible');
+      card.classList.add('active');
+      setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+    }
+  }
+  function closeDetail(id) {
+    document.getElementById(id).classList.remove('visible');
+    document.querySelectorAll('.phase-card').forEach(c => c.classList.remove('active'));
+  }
+</script>
+</body>
+</html>
